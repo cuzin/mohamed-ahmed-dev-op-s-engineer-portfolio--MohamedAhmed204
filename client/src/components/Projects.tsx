@@ -2,6 +2,10 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Shield, CreditCard, Server, Database, Code, Smartphone } from "lucide-react";
+import attendanceImg from "@assets/generated_images/attendance_security_system_dashboard.png";
+import ecommerceImg from "@assets/generated_images/hunter_gatherer_e-commerce_platform.png";
+import swapitoutImg from "@assets/generated_images/swapitout_mobile_cloud_platform.png";
+import atlasgoImg from "@assets/generated_images/atlasgo_field_data_tracker.png";
 
 export function Projects() {
   const projects = [
@@ -17,7 +21,8 @@ export function Projects() {
         "Comprehensive audit trail",
         "POPIA compliance architecture"
       ],
-      color: "emerald"
+      color: "emerald",
+      image: attendanceImg
     },
     {
       title: "Hunter Gatherer E-commerce Platform",
@@ -31,7 +36,8 @@ export function Projects() {
         "Robust error handling & retry logic",
         "Real-time order tracking"
       ],
-      color: "blue"
+      color: "blue",
+      image: ecommerceImg
     },
     {
       title: "SWAPITOUT Mobile & Cloud Platform",
@@ -45,7 +51,8 @@ export function Projects() {
         "Auto-scaling infrastructure",
         "Production-ready CI/CD pipeline"
       ],
-      color: "purple"
+      color: "purple",
+      image: swapitoutImg
     },
     {
       title: "AtlasGo Field Data Tracker",
@@ -59,7 +66,8 @@ export function Projects() {
         "Multi-user collaboration",
         "Data export capabilities"
       ],
-      color: "teal"
+      color: "teal",
+      image: atlasgoImg
     }
   ];
 
@@ -93,7 +101,17 @@ export function Projects() {
         {projects.map((project, index) => {
           const colors = getColorClasses(project.color);
           return (
-            <Card key={index} className="border-slate-200 shadow-sm hover:shadow-lg transition-all group">
+            <Card key={index} className="border-slate-200 shadow-sm hover:shadow-lg transition-all group overflow-hidden">
+              {/* Project Image */}
+              <div className="w-full h-48 overflow-hidden bg-slate-100">
+                <img 
+                  src={project.image} 
+                  alt={project.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  data-testid={`img-project-${index}`}
+                />
+              </div>
+
               <CardHeader className="pb-4">
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div className={`p-3 rounded-xl ${colors.bg} ${colors.border} border`}>
@@ -103,7 +121,7 @@ export function Projects() {
                     {project.category}
                   </Badge>
                 </div>
-                <CardTitle className="text-xl text-slate-800 group-hover:text-indigo-700 transition-colors">
+                <CardTitle className="text-xl text-slate-800 group-hover:text-indigo-700 transition-colors" data-testid={`title-project-${index}`}>
                   {project.title}
                 </CardTitle>
                 <CardDescription className="text-slate-600 leading-relaxed">
