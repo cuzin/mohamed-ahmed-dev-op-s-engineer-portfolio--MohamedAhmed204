@@ -152,26 +152,26 @@ export function GitHub() {
         </Card>
       )}
 
-      {/* GitHub Profile Link */}
+      {/* Portfolio of Evidence Repository */}
       <Card className="border-slate-200 shadow-sm">
         <CardHeader>
-          <CardTitle className="text-lg text-slate-800">Visit Full Profile</CardTitle>
+          <CardTitle className="text-lg text-slate-800">Portfolio of Evidence</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-slate-600">
+            This repository contains the complete portfolio application with project documentation, certifications, tech stack, and REST API.
+          </p>
           <a
-            href="https://github.com/cuzin"
+            href="https://github.com/cuzin/M-Ahmed-Portfolio-of-Evidence"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors font-medium"
-            data-testid="link-github-profile"
+            data-testid="link-portfolio-repo"
           >
             <Github className="w-5 h-5" />
-            View on GitHub
+            View Repository
             <ExternalLink className="w-4 h-4" />
           </a>
-          <p className="text-sm text-slate-600 mt-4">
-            Check out all repositories, contributions, and activity on GitHub.
-          </p>
         </CardContent>
       </Card>
     </div>
