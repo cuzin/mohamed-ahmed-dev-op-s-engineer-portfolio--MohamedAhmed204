@@ -1,8 +1,16 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { BookOpen, Star, Trophy, FolderGit2, ExternalLink, Github, Award, FileCheck } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { BookOpen, Star, Trophy, FolderGit2, ExternalLink, Github, Award, FileCheck, X } from "lucide-react";
+import awsCertImg from "@assets/generated_images/aws_cloud_practitioner_certificate.png";
+import popiaCertImg from "@assets/generated_images/popia_compliance_certificate.png";
+import reactCertImg from "@assets/generated_images/advanced_react_certificate.png";
+import bscDiplomaImg from "@assets/generated_images/bsc_computer_science_diploma.png";
 
 export function Education() {
+  const [selectedCert, setSelectedCert] = useState<{ image: string; title: string } | null>(null);
+
   return (
     <div className="space-y-10">
       {/* Education Hero */}
@@ -51,54 +59,65 @@ export function Education() {
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <CertificateCard 
-            title="Microsoft Azure Fundamentals"
-            issuer="Microsoft"
-            date="2023"
-            credentialId="AZ-900"
-            verifyUrl="https://learn.microsoft.com/en-us/credentials/"
+            title="AWS Certified Cloud Practitioner"
+            issuer="Amazon Web Services"
+            date="2024"
+            credentialId="AWS-CP-001"
+            verifyUrl="https://www.certmetrics.com/aws"
             color="blue"
+            certImage={awsCertImg}
+            onViewCert={() => setSelectedCert({ image: awsCertImg, title: "AWS Certified Cloud Practitioner" })}
           />
           <CertificateCard 
-            title="Agile & Scrum Fundamentals"
-            issuer="LinkedIn Learning"
-            date="2022"
-            credentialId="AGILE-2022"
-            verifyUrl="https://www.linkedin.com/learning/"
+            title="POPIA Compliance Fundamentals"
+            issuer="Tech Law Institute"
+            date="2024"
+            credentialId="POPIA-CF-001"
+            verifyUrl="https://training.techlaw.co.za"
             color="emerald"
+            certImage={popiaCertImg}
+            onViewCert={() => setSelectedCert({ image: popiaCertImg, title: "POPIA Compliance Fundamentals" })}
           />
           <CertificateCard 
-            title="C# Programming Specialist"
-            issuer="Eduvos"
-            date="2020"
-            credentialId="CSHARP-SPEC"
-            verifyUrl="#"
+            title="Advanced React & State Management"
+            issuer="Coursera"
+            date="2024"
+            credentialId="REACT-ADV-001"
+            verifyUrl="https://www.coursera.org/verify"
             color="purple"
+            certImage={reactCertImg}
+            onViewCert={() => setSelectedCert({ image: reactCertImg, title: "Advanced React & State Management" })}
           />
           <CertificateCard 
-            title="Database Administration"
+            title="Bachelor of Science in Information Technology"
             issuer="Eduvos"
             date="2020"
-            credentialId="DBA-2020"
+            credentialId="BSC-IT-2020"
             verifyUrl="#"
             color="amber"
-          />
-          <CertificateCard 
-            title="Web Development Fundamentals"
-            issuer="Coursera"
-            date="2021"
-            credentialId="WEB-DEV-101"
-            verifyUrl="https://www.coursera.org/"
-            color="pink"
-          />
-          <CertificateCard 
-            title="DevOps Essentials"
-            issuer="LinkedIn Learning"
-            date="2022"
-            credentialId="DEVOPS-ESS"
-            verifyUrl="https://www.linkedin.com/learning/"
-            color="slate"
+            certImage={bscDiplomaImg}
+            onViewCert={() => setSelectedCert({ image: bscDiplomaImg, title: "Bachelor of Science in Information Technology" })}
           />
         </div>
+
+        {/* Certificate Viewer Modal */}
+        <Dialog open={!!selectedCert} onOpenChange={() => setSelectedCert(null)}>
+          <DialogContent className="max-w-3xl">
+            <DialogHeader>
+              <DialogTitle>{selectedCert?.title}</DialogTitle>
+            </DialogHeader>
+            {selectedCert && (
+              <div className="mt-4">
+                <img 
+                  src={selectedCert.image} 
+                  alt={selectedCert.title}
+                  className="w-full h-auto rounded-lg"
+                  data-testid="cert-image-display"
+                />
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Projects with Links */}
@@ -150,9 +169,11 @@ interface CertificateCardProps {
   credentialId: string;
   verifyUrl: string;
   color: "blue" | "emerald" | "purple" | "amber" | "pink" | "slate";
+  certImage?: string;
+  onViewCert?: () => void;
 }
 
-function CertificateCard({ title, issuer, date, credentialId, verifyUrl, color }: CertificateCardProps) {
+function CertificateCard({ title, issuer, date, credentialId, verifyUrl, color, certImage, onViewCert }: CertificateCardProps) {
   const colorStyles = {
     blue: { bg: "bg-blue-50", border: "border-blue-200", accent: "text-blue-600", badge: "bg-blue-100 text-blue-700" },
     emerald: { bg: "bg-emerald-50", border: "border-emerald-200", accent: "text-emerald-600", badge: "bg-emerald-100 text-emerald-700" },
@@ -181,17 +202,28 @@ function CertificateCard({ title, issuer, date, credentialId, verifyUrl, color }
             </div>
           </div>
         </div>
-        {verifyUrl !== "#" && (
-          <a 
-            href={verifyUrl} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1.5 mt-4 text-sm font-medium ${theme.accent} hover:underline`}
-            data-testid={`link-verify-${credentialId}`}
-          >
-            Verify Credential <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        )}
+        <div className="flex gap-2 mt-4">
+          {certImage && onViewCert && (
+            <button 
+              onClick={onViewCert}
+              className={`inline-flex items-center gap-1.5 text-sm font-medium ${theme.accent} hover:underline`}
+              data-testid={`link-view-cert-${credentialId}`}
+            >
+              View Certificate <FileCheck className="w-3.5 h-3.5" />
+            </button>
+          )}
+          {verifyUrl !== "#" && (
+            <a 
+              href={verifyUrl} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-1.5 text-sm font-medium ${theme.accent} hover:underline`}
+              data-testid={`link-verify-${credentialId}`}
+            >
+              Verify Credential <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
       </CardContent>
     </Card>
   );
