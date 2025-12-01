@@ -17,9 +17,10 @@ import { Overview } from "@/components/Overview";
 import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Education } from "@/components/Education";
+import { Projects } from "@/components/Projects";
 import heroBg from "@assets/generated_images/abstract_blue_and_emerald_geometric_glassmorphism_background.png";
 
-type Tab = "overview" | "experience" | "skills" | "education";
+type Tab = "overview" | "experience" | "skills" | "education" | "projects";
 
 export default function Portfolio() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
@@ -129,7 +130,13 @@ export default function Portfolio() {
               active={activeTab === "education"} 
               onClick={() => setActiveTab("education")} 
               icon={<GraduationCap className="w-4 h-4" />}
-              label="Education & Projects"
+              label="Education"
+            />
+            <TabButton 
+              active={activeTab === "projects"} 
+              onClick={() => setActiveTab("projects")} 
+              icon={<Briefcase className="w-4 h-4" />}
+              label="Projects Portfolio"
             />
           </nav>
         </div>
@@ -156,6 +163,11 @@ export default function Portfolio() {
           {activeTab === "education" && (
             <motion.div key="education" variants={tabVariants} initial="hidden" animate="visible" exit="exit">
               <Education />
+            </motion.div>
+          )}
+          {activeTab === "projects" && (
+            <motion.div key="projects" variants={tabVariants} initial="hidden" animate="visible" exit="exit">
+              <Projects />
             </motion.div>
           )}
         </AnimatePresence>
