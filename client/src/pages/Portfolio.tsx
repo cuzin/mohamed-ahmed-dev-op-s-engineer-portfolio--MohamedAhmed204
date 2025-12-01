@@ -11,16 +11,20 @@ import {
   Award,
   Clock,
   Github,
-  Linkedin
+  Linkedin,
+  Package,
+  Code2
 } from "lucide-react";
 import { Overview } from "@/components/Overview";
 import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Education } from "@/components/Education";
 import { Projects } from "@/components/Projects";
+import { Tools } from "@/components/Tools";
+import { API } from "@/components/API";
 import heroBg from "@assets/generated_images/abstract_blue_and_emerald_geometric_glassmorphism_background.png";
 
-type Tab = "overview" | "experience" | "skills" | "education" | "projects";
+type Tab = "overview" | "experience" | "skills" | "education" | "projects" | "tools" | "api";
 
 export default function Portfolio() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
@@ -138,6 +142,18 @@ export default function Portfolio() {
               icon={<Briefcase className="w-4 h-4" />}
               label="Projects Portfolio"
             />
+            <TabButton 
+              active={activeTab === "tools"} 
+              onClick={() => setActiveTab("tools")} 
+              icon={<Package className="w-4 h-4" />}
+              label="Tech Stack"
+            />
+            <TabButton 
+              active={activeTab === "api"} 
+              onClick={() => setActiveTab("api")} 
+              icon={<Code2 className="w-4 h-4" />}
+              label="API Docs"
+            />
           </nav>
         </div>
       </div>
@@ -168,6 +184,16 @@ export default function Portfolio() {
           {activeTab === "projects" && (
             <motion.div key="projects" variants={tabVariants} initial="hidden" animate="visible" exit="exit">
               <Projects />
+            </motion.div>
+          )}
+          {activeTab === "tools" && (
+            <motion.div key="tools" variants={tabVariants} initial="hidden" animate="visible" exit="exit">
+              <Tools />
+            </motion.div>
+          )}
+          {activeTab === "api" && (
+            <motion.div key="api" variants={tabVariants} initial="hidden" animate="visible" exit="exit">
+              <API />
             </motion.div>
           )}
         </AnimatePresence>
