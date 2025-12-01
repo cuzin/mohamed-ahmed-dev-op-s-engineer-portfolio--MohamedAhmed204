@@ -10,7 +10,7 @@ import {
   Car,
   Award,
   Clock,
-  Github,
+  Github as GithubIcon,
   Linkedin,
   Package,
   Code2
@@ -22,9 +22,10 @@ import { Education } from "@/components/Education";
 import { Projects } from "@/components/Projects";
 import { Tools } from "@/components/Tools";
 import { API } from "@/components/API";
+import { GitHub } from "@/components/GitHub";
 import heroBg from "@assets/generated_images/abstract_blue_and_emerald_geometric_glassmorphism_background.png";
 
-type Tab = "overview" | "experience" | "skills" | "education" | "projects" | "tools" | "api";
+type Tab = "overview" | "experience" | "skills" | "education" | "projects" | "tools" | "api" | "github";
 
 export default function Portfolio() {
   const [activeTab, setActiveTab] = useState<Tab>("overview");
@@ -154,6 +155,12 @@ export default function Portfolio() {
               icon={<Code2 className="w-4 h-4" />}
               label="API Docs"
             />
+            <TabButton 
+              active={activeTab === "github"} 
+              onClick={() => setActiveTab("github")} 
+              icon={<GithubIcon className="w-4 h-4" />}
+              label="GitHub"
+            />
           </nav>
         </div>
       </div>
@@ -194,6 +201,11 @@ export default function Portfolio() {
           {activeTab === "api" && (
             <motion.div key="api" variants={tabVariants} initial="hidden" animate="visible" exit="exit">
               <API />
+            </motion.div>
+          )}
+          {activeTab === "github" && (
+            <motion.div key="github" variants={tabVariants} initial="hidden" animate="visible" exit="exit">
+              <GitHub />
             </motion.div>
           )}
         </AnimatePresence>
